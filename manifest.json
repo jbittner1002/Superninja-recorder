@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Recorder \u2014 Task Markdown Logger",
+  "version": "1.4.0",
+  "description": "Watches the active chat window, detects the selected task in the left sidebar, and appends new messages in real time to a Markdown file per task inside a folder you choose.",
+  "permissions": [
+    "scripting",
+    "sidePanel",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://super.myninja.ai/*",
+    "https://*.myninja.ai/*",
+    "https://myninja.ai/*",
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Chat Recorder panel"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://super.myninja.ai/*",
+        "https://*.myninja.ai/*",
+        "https://myninja.ai/*",
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "adapters.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

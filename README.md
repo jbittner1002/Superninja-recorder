@@ -1,4 +1,4 @@
-# Chat Recorder — Task Markdown Logger
+# Chat Recorder — Task Markdown Logger  BETA... still has a few bugs.
 
 Records chats from the middle chat window and appends them, in real time, to one Markdown file per task (the conversation selected in the left menu), inside a folder you choose.
 
